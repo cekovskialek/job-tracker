@@ -1,97 +1,166 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+📱 JobTracker – Internship & Job Application Tracker
 
-# Getting Started
+JobTracker is a mobile application built with React Native that helps students and junior developers track job/internship applications, prepare for interviews, and set career goals — all in one place.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+The app focuses on clean architecture, secure local authentication, and offline-first functionality.
 
-## Step 1: Start Metro
+🚀 Features
+Core Features (Implemented)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+✅ User Authentication
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Register & Login
 
-```sh
-# Using npm
-npm start
+Secure session management using Encrypted Storage
 
-# OR using Yarn
-yarn start
-```
+✅ Application Tracking
 
-## Step 2: Build and run your app
+Create, view, edit, delete job applications
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Track company, position, status, deadlines, contacts, and notes
 
-### Android
+✅ Interview Preparation
 
-```sh
-# Using npm
-npm run android
+Checklist (company research, job description review, practice questions)
 
-# OR using Yarn
-yarn android
-```
+Interview preparation notes per application
 
-### iOS
+✅ Career Goals
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Create measurable career goals
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Increment / decrement progress
 
-```sh
-bundle install
-```
+✅ Offline Support
 
-Then, and every time you update your native dependencies, run:
+All data persists locally and works without internet
 
-```sh
-bundle exec pod install
-```
+✅ Multi-user Support
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Each user sees only their own applications and goals
 
-```sh
-# Using npm
-npm run ios
+UI & UX
 
-# OR using Yarn
-yarn ios
-```
+Clean and modern UI
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Reusable UI components
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Consistent spacing, cards, and typography
 
-## Step 3: Modify your app
+Keyboard handling for forms
 
-Now that you have successfully run the app, let's make changes!
+🏗️ Architecture & Code Structure
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+The project follows clean architecture principles with clear separation of concerns:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+src/
+ ├── components/        # Reusable UI components (buttons, inputs, containers)
+ ├── screens/
+ │   ├── auth/          # Login & Register screens
+ │   ├── app/           # Application-related screens
+ ├── store/             # Context-based state management
+ ├── navigation/        # Navigation stacks
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-## Congratulations! :tada:
+Screen Structure
 
-You've successfully run and modified your React Native App. :partying_face:
+Each screen is split into:
 
-### Now what?
+index.tsx – UI
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+logic.ts – business logic
 
-# Troubleshooting
+styles.ts – styling
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+This improves:
 
-# Learn More
+Readability
 
-To learn more about React Native, take a look at the following resources:
+Maintainability
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Testability
+
+🔐 Security Decisions
+Why Encrypted Storage?
+
+User credentials and session data are stored using
+react-native-encrypted-storage
+
+Prevents sensitive data from being stored as plain text
+
+Better aligns with real-world mobile security practices
+
+Passwords are hashed before storage and never saved as raw values.
+
+🧠 State Management
+
+Uses React Context API
+
+Separate contexts for:
+
+Authentication
+
+Applications
+
+Goals
+
+Predictable data flow
+
+No prop drilling
+
+⚡ Performance Optimizations
+
+FlatList used for rendering lists
+
+Virtualization for large datasets
+
+Improved memory usage
+
+Memoization (useMemo) for derived data
+
+Separation of logic to reduce unnecessary re-renders
+
+
+🛠️ Tech Stack
+
+React Native
+
+TypeScript
+
+React Navigation
+
+Context API
+
+Encrypted Storage
+
+Jest
+
+▶️ Running the Project
+npm install
+npx react-native run-android
+
+📌 Future Improvements
+
+Push notifications for upcoming deadlines
+
+Cloud sync (Firebase)
+
+Biometric authentication
+
+Advanced analytics & statistics
+
+🎓 Academic Context
+
+This project was developed as part of the Mobile Application Development – Capstone Project
+for the Software Engineering and Innovations program.
+
+It demonstrates:
+
+Software engineering principles
+
+Clean architecture
+
+Secure mobile development practices
+
+Real-world problem solving
+
